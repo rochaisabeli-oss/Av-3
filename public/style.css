@@ -1,0 +1,237 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+}
+
+h1 {
+  text-align: center;
+  color: #c2185b;
+  margin-bottom: 40px;
+  font-size: 2.5em;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+  color: #c2185b;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  font-size: 1.5em;
+  border-bottom: 3px solid #f48fb1;
+  padding-bottom: 10px;
+}
+
+/* Formulário */
+.formulario-container {
+  background-color: #fce4ec;
+  border: 2px solid #f48fb1;
+  border-radius: 8px;
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+#formularioProduto {
+  display: grid;
+  gap: 20px;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  color: #880e4f;
+  margin-bottom: 8px;
+  font-size: 1.05em;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 12px 15px;
+  border: 2px solid #f48fb1;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: #c2185b;
+  box-shadow: 0 0 8px rgba(194, 24, 91, 0.3);
+  background-color: #fff;
+}
+
+input::placeholder {
+  color: #d81b60;
+  opacity: 0.6;
+}
+
+/* Botão */
+.btn-cadastrar {
+  background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+  color: white;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(194, 24, 91, 0.3);
+}
+
+.btn-cadastrar:hover {
+  background: linear-gradient(135deg, #d81b60 0%, #ad1457 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(194, 24, 91, 0.4);
+}
+
+.btn-cadastrar:active {
+  transform: translateY(0);
+}
+
+/* Mensagens de Feedback */
+.mensagem {
+  display: none;
+  padding: 15px 20px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-left: 4px solid;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mensagem.sucesso {
+  background-color: #c8e6c9;
+  color: #1b5e20;
+  border-color: #4caf50;
+}
+
+.mensagem.erro {
+  background-color: #ffcdd2;
+  color: #b71c1c;
+  border-color: #f44336;
+}
+
+/* Tabela */
+.tabela-container {
+  margin-top: 40px;
+}
+
+#tabelaProdutos {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#tabelaProdutos thead {
+  background: linear-gradient(135deg, #ec407a 0%, #c2185b 100%);
+  color: white;
+}
+
+#tabelaProdutos th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.95em;
+}
+
+#tabelaProdutos td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #333;
+}
+
+#tabelaProdutos tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+#tabelaProdutos tbody tr:hover {
+  background-color: #fce4ec;
+}
+
+#tabelaProdutos tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#tabelaProdutos tbody tr.vazio:hover {
+  background-color: #f5f5f5;
+}
+
+#tabelaProdutos tbody tr.vazio td {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 30px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+
+  h2 {
+    font-size: 1.3em;
+  }
+
+  .formulario-container {
+    padding: 20px;
+  }
+
+  #tabelaProdutos {
+    font-size: 0.9em;
+  }
+
+  #tabelaProdutos th,
+  #tabelaProdutos td {
+    padding: 10px;
+  }
+
+  .btn-cadastrar {
+    padding: 12px 20px;
+    font-size: 1em;
+  }
+}
