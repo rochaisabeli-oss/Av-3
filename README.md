@@ -1,98 +1,17 @@
-# Cadastro de Produtos
-
-Projeto simples de cadastro e listagem de produtos, desenvolvido com Node.js, Express e uma interface web em HTML, CSS e JavaScript.
-
-## Sobre o projeto
-
-A aplicacao permite cadastrar produtos informando nome, preco e quantidade. Os produtos cadastrados sao salvos em um arquivo JSON local, usado como um banco de dados simples para fins de estudo e pratica.
-
-Ao abrir a pagina, o sistema busca os produtos ja cadastrados e exibe tudo em uma tabela.
-
-## Funcionalidades
-
-- Cadastro de produtos
-- Listagem de produtos cadastrados
-- Validacao basica dos campos no servidor
-- Armazenamento dos dados em arquivo JSON
-- Interface web simples para interacao com a API
-
-## Tecnologias utilizadas
-
-- Node.js
-- Express
-- HTML
-- CSS
-- JavaScript
-- JSON
-
-## Estrutura do projeto
-
-```text
-.
-|-- public/
-|   |-- index.html
-|   |-- script.js
-|   `-- style.css
-|-- bancoDeDadosFalso.json
-|-- package.json
-|-- package-lock.json
-`-- server.js
-```
-
-## Como executar
-
-1. Instale as dependencias:
-
-```bash
-npm install
-```
-
-2. Inicie o servidor:
-
-```bash
-npm start
-```
-
-3. Acesse no navegador:
-
-```text
-http://localhost:3000
-```
-
-## Rotas da API
-
-### Listar produtos
-
-```http
-GET /produtos
-```
-
-Retorna todos os produtos cadastrados.
-
-### Cadastrar produto
-
-```http
-POST /produtos
-```
-
-Exemplo de corpo da requisicao:
-
-```json
-{
-  "nome": "Produto exemplo",
-  "preco": 25.9,
-  "quantidade": 3
+Cadastro de ProdutosUm projeto simples pra praticar a integração entre um backend em Node.js com Express e um frontend básico em HTML, CSS e JavaScript puro.💡 SobreA ideia foi criar um CRUD básico (por enquanto com foco em criação e listagem) onde dá pra cadastrar itens informando nome, preço e quantidade.Pra não precisar configurar um banco de dados completo (como PostgreSQL ou MongoDB) logo de cara, os dados ficam salvos em um arquivo .json local. Serve perfeitamente pra entender na prática como funcionam as requisições HTTP (GET e POST), manipulação do DOM e leitura/escrita de arquivos com o Node.🛠️ TecnologiasBackend: Node.js, ExpressFrontend: HTML5, CSS3, JavaScript (Vanilla)Persistência: JSON (Fs module)📁 Estrutura de PastasPlaintext.
+├── public/
+│   ├── index.html
+│   ├── script.js
+│   └── style.css
+├── bancoDeDadosFalso.json
+├── package.json
+└── server.js
+🚀 Como rodar na sua máquinaClone o repositório e instale as dependências:Bashnpm install
+Suba o servidor local:Bashnpm start
+Abra o navegador em:Plaintexthttp://localhost:3000
+📌 Rotas da APIMétodoRotaDescriçãoGET/produtosRetorna a lista completa de produtosPOST/produtosCadastra um novo produtoExemplo do payload para o POST /produtos:JSON{
+  "nome": "Teclado Mecânico",
+  "preco": 199.90,
+  "quantidade": 5
 }
-```
-
-## Validacoes
-
-O servidor valida se:
-
-- O nome foi informado e nao esta vazio
-- O preco e um numero maior que zero
-- A quantidade e um numero inteiro maior ou igual a zero
-
-## Observacao
-
-Este projeto usa o arquivo `bancoDeDadosFalso.json` como banco de dados. Por isso, ele e indicado para estudos e testes locais, nao para uso em producao.
+⚠️ Validações e LimitaçõesO servidor bloqueia campos vazios ou formatos inválidos (preço precisa ser positivo, quantidade deve ser número inteiro).
